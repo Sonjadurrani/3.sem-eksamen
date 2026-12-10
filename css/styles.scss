@@ -1,20 +1,1024 @@
-// 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
-@import "../node_modules/bootstrap/scss/functions";
 
-// 2. Include any default variable overrides here
-$link-decoration: none;
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
 
-// 3. Include remainder of required Bootstrap stylesheets
-@import "../node_modules/bootstrap/scss/variables";
-@import "../node_modules/bootstrap/scss/variables-dark";
+:root {
+  --red: #ad2032;
+  --red-dark: #851728;
+  --cream: #fffaf0;
+  --pink: #f7e9e3;
+  --ink: #34211e;
+  --white: #ffffff;
 
-// 4. Include any default map overrides here
-$custom-colors: (
-	"farve": $cyan-400,
-);
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
 
-$theme-colors: map-merge($theme-colors, $custom-colors);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-@import "bootstrapComponents";
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
 
-// 5. Du kan lave styling her...
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.section-padding {
+  padding: 55px 6%;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.header {
+  height: 64px;
+  width: 100%;
+  padding: 0 6%;
+
+  background: var(--red);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  color: var(--white);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navigation a {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: opacity 0.3s;
+}
+
+.navigation a:hover {
+  opacity: 0.65;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   3. HERO VIDEO
+========================================= */
+
+.hero {
+  position: relative;
+
+  width: 100%;
+  height: 360px;
+
+  background: #d8c8c0;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: rgba(40, 20, 20, 0.25);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+  color: var(--white);
+
+  padding: 20px;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.hero-overlay h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 9vw, 85px);
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.1;
+}
+
+.hero-overlay > p:not(.hero-subtitle) {
+  font-size: 14px;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+
+/* =========================================
+   4. BUTTONS
+========================================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11px 24px;
+
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  transition: 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button-dark {
+  background: var(--red);
+  color: var(--white);
+}
+
+.button-dark:hover {
+  background: var(--red-dark);
+}
+
+.button-light {
+  background: var(--cream);
+  color: var(--red);
+}
+
+.button-light:hover {
+  background: var(--white);
+}
+
+
+/* =========================================
+   5. INTRO SECTION
+========================================= */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.intro-image {
+  width: 100%;
+  height: 230px;
+
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.intro-image img {
+  transition: transform 0.5s ease;
+}
+
+.intro-image:hover img {
+  transform: scale(1.04);
+}
+
+.intro-text h2 {
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: var(--red);
+
+  margin-bottom: 16px;
+}
+
+.intro-text > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.intro-text .button {
+  margin-top: 10px;
+}
+
+
+/* =========================================
+   6. FLAVORS / ISVARIANTER
+========================================= */
+
+.flavors {
+  padding-top: 25px;
+  padding-bottom: 45px;
+
+  overflow: hidden;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.section-heading span {
+  height: 1px;
+  background: #d9b8ac;
+  width: 100%;
+}
+
+.flavor-slider {
+  display: flex;
+  gap: 13px;
+
+  overflow-x: auto;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+
+  cursor: grab;
+
+  padding-bottom: 15px;
+
+  scrollbar-width: none;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.flavor-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.flavor-slider:active {
+  cursor: grabbing;
+}
+
+.flavor-card {
+  flex: 0 0 125px;
+  min-width: 0;
+
+  text-align: center;
+
+  scroll-snap-align: start;
+}
+
+.flavor-card img {
+  height: 125px;
+
+  border-radius: 10px;
+
+  object-fit: cover;
+
+  margin-bottom: 10px;
+
+  transition: transform 0.3s ease;
+}
+
+.flavor-card:hover img {
+  transform: translateY(-5px);
+}
+
+.flavor-card h3 {
+  font-family: var(--font-heading);
+  color: var(--red);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  margin-bottom: 5px;
+}
+
+.flavor-card p {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.slider-hint {
+  margin-top: 12px;
+
+  text-align: center;
+
+  font-size: 9px;
+  letter-spacing: 1px;
+
+  color: #947b72;
+}
+/* =========================================
+   7. MILKSHAKE SECTION
+========================================= */
+
+.milkshake-section {
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+  min-height: unset;
+  height: auto;
+  padding: 35px 6% 40px;
+}
+
+/* Overskrift */
+
+.milkshake-heading {
+  max-width: 650px;
+  margin: 0 auto 22px;
+}
+
+.milkshake-heading .eyebrow {
+  color: #f6c6b8;
+}
+
+.milkshake-heading h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.milkshake-heading > p:last-child {
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Billedgrid */
+
+.milkshake-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1050px;
+  margin: 0 auto 20px;
+}
+
+/* Billedkort */
+
+.milkshake-card {
+  height: 210px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.milkshake-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: none;
+  transform: none;
+}
+
+/* Ingen hover-effekt på billederne */
+
+.milkshake-card:hover img {
+  transform: none;
+}
+
+/* Mobil */
+
+@media (max-width: 700px) {
+
+  .milkshake-section {
+    padding: 35px 5%;
+  }
+
+  .milkshake-heading h2 {
+    font-size: 27px;
+  }
+
+  .milkshake-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 14px;
+  }
+
+  .milkshake-card {
+    height: 220px;
+  }
+}
+
+/* =========================================
+   8. BUBBLE WAFFLE
+========================================= */
+
+.waffle-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.waffle-text h2 {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--red);
+}
+
+.waffle-text h3 {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 500;
+
+  margin-bottom: 15px;
+}
+
+.waffle-text p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.waffle-text .button {
+  margin-top: 10px;
+}
+
+.waffle-image {
+  height: 300px;
+
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.waffle-image img {
+  transition: transform 0.5s ease;
+}
+
+.waffle-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   9. GALLERY / AUTOMATISK BILLED SLIDER
+========================================= */
+
+.gallery-section {
+  padding: 20px 0 40px;
+  overflow: hidden;
+}
+
+.gallery-section h2 {
+  text-align: center;
+
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+
+  color: var(--red);
+
+  margin-bottom: 25px;
+}
+
+.gallery-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: max-content;
+
+  animation: gallery-scroll 35s linear infinite;
+}
+
+.gallery-marquee:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-item {
+  width: 105px;
+  height: 105px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+}
+
+.gallery-item img {
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-item.rounded {
+  border-radius: 12px;
+}
+
+.gallery-item.circle {
+  border-radius: 50%;
+}
+
+@keyframes gallery-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+.footer {
+  background: var(--red);
+  color: var(--white);
+
+  padding: 40px 6% 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+
+  padding-bottom: 35px;
+}
+
+.footer-column h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 500;
+
+  margin-bottom: 12px;
+}
+
+.footer-column p {
+  font-size: 11px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding: 17px 0;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer-bottom p {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   11. TABLET
+========================================= */
+
+@media (min-width: 600px) {
+
+  .section-padding {
+    padding: 70px 7%;
+  }
+
+  .hero {
+    height: 480px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .intro-image {
+    height: 320px;
+  }
+
+  .intro-text h2 {
+    font-size: 32px;
+  }
+
+  .flavor-card {
+    flex-basis: 155px;
+  }
+
+  .flavor-card img {
+    height: 155px;
+  }
+
+  .milkshake-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .milkshake-card {
+    height: 250px;
+  }
+
+  .waffle-section {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .waffle-image {
+    height: 350px;
+  }
+
+  .gallery-item {
+    width: 120px;
+    height: 120px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   12. DESKTOP
+========================================= */
+
+@media (min-width: 1000px) {
+
+  .header {
+    height: 75px;
+    padding: 0 7%;
+  }
+
+  .logo-text {
+    font-size: 21px;
+  }
+
+  .navigation {
+    gap: 38px;
+  }
+
+  .navigation a {
+    font-size: 12px;
+  }
+
+  .hero {
+    height: 560px;
+  }
+
+  .section-padding {
+    padding: 85px 7%;
+  }
+
+  .intro {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .intro-image {
+    height: 350px;
+  }
+
+  .intro-text h2 {
+    font-size: 40px;
+  }
+
+  .intro-text > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+
+  .flavor-card {
+    flex-basis: 175px;
+  }
+
+  .flavor-card img {
+    height: 175px;
+  }
+
+  .flavor-card h3 {
+    font-size: 17px;
+  }
+
+  .milkshake-heading h2 {
+    font-size: 38px;
+  }
+
+  .milkshake-card {
+    height: 320px;
+  }
+
+  .waffle-section {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .waffle-text h2 {
+    font-size: 46px;
+  }
+
+  .waffle-image {
+    height: 420px;
+  }
+
+  .gallery-item {
+    width: 145px;
+    height: 145px;
+  }
+
+  .gallery-track {
+    gap: 18px;
+  }
+
+  .footer {
+    padding: 55px 7% 0;
+  }
+
+}
+
+
+/* =========================================
+   13. MOBILMENU
+========================================= */
+
+@media (max-width: 700px) {
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 8px;
+  }
+
+  .menu-toggle span {
+    width: 23px;
+    height: 2px;
+
+    background: var(--white);
+
+    transition: 0.3s ease;
+  }
+
+  .navigation {
+    position: absolute;
+
+    top: 64px;
+    left: 0;
+
+    width: 100%;
+
+    background: var(--red);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+
+    max-height: 0;
+    overflow: hidden;
+
+    transition: max-height 0.35s ease;
+  }
+
+  .navigation.active {
+    max-height: 300px;
+  }
+
+  .navigation a {
+    padding: 16px;
+    width: 100%;
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+}
+
+
+/* =========================================
+   14. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+
+/* ACTIVE NAVIGATION */
+
+.navigation a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Aktivt menupunkt */
+.navigation a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navigation a.active {
+  color: #FFFCF3;
+}
+
+.navigation a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #FFFCF3;
+  border-radius: 2px;
+}
+/* Hover */
+
+.navigation a:hover {
+  color: #ffe0bd;
+}
+
+/* HOVER EFFECT – ALLE KNAPPER */
+
+button,
+.button,
+.btn,
+a.button,
+input[type="submit"] {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover */
+button:hover,
+.button:hover,
+.btn:hover,
+a.button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(52, 33, 30, 0.18);
+}
+
+/* Når man klikker */
+button:active,
+.button:active,
+.btn:active,
+a.button:active,
+input[type="submit"]:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* =========================================
+   REMOVE ZOOM EFFECT FROM ALL IMAGES
+========================================= */
+
+img {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Disable image zoom on hover */
+
+img:hover {
+  transform: none !important;
+  scale: none !important;
+}
+
+/* Disable zoom on image containers */
+
+.milkshake-card:hover img,
+.icecream-card:hover img,
+.gallery-item:hover img,
+.image-card:hover img {
+  transform: none !important;
+  scale: none !important;
+}

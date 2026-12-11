@@ -121,35 +121,44 @@ if (galleryTrack) {
 
 }
 
-
-/* ACTIVE NAVIGATION */
+/* =========================================
+   ACTIVE NAVIGATION
+========================================= */
 
 const navLinks = document.querySelectorAll(".navigation a");
 
-const sections = [
-    document.querySelector("#home"),
-    document.querySelector("#udvalg"),
-    document.querySelector("#omos"),
-    document.querySelector("#kontakt")
-].filter(Boolean);
-
 function updateActiveNav() {
-    let currentSection = "home";
-    const activationPoint = window.innerHeight * 0.35;
-
-    sections.forEach(section => {
-        if (section.getBoundingClientRect().top <= activationPoint) {
-            currentSection = section.id;
-        }
-    });
-
-
+    const currentPage = window.location.pathname.split("/").pop();
 
     navLinks.forEach(link => {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${currentSection}`
-        );
+        const href = link.getAttribute("href");
+
+        let isActive = false;
+
+        if (currentPage === "udvalg.html") {
+            isActive = href === "udvalg.html";
+        } else {
+            const sections = [
+                document.querySelector("#home"),
+                document.querySelector("#udvalg"),
+                document.querySelector("#omos"),
+                document.querySelector("#kontakt")
+            ].filter(Boolean);
+
+            let currentSection = "home";
+            const activationPoint = window.innerHeight * 0.35;
+
+            sections.forEach(section => {
+                if (section.getBoundingClientRect().top <= activationPoint) {
+                    currentSection = section.id;
+                }
+            });
+
+            isActive = href === `#${currentSection}` ||
+                href === `index.html#${currentSection}`;
+        }
+
+        link.classList.toggle("active", isActive);
     });
 }
 
@@ -158,3 +167,41 @@ window.addEventListener("resize", updateActiveNav);
 window.addEventListener("load", updateActiveNav);
 
 updateActiveNav();
+
+
+
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const submitButton = document.querySelector("#submit-button");
+
+contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SENDER...";
+    formStatus.textContent = "";
+
+    const formData = new FormData(contactForm);
+
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            formStatus.textContent = "Tak for din besked! Vi vender tilbage hurtigst muligt.";
+            contactForm.reset();
+        } else {
+            formStatus.textContent = "Beskeden kunne ikke sendes. Prøv igen.";
+        }
+
+    } catch (error) {
+        formStatus.textContent = "Der opstod en fejl. Kontrollér din internetforbindelse, og prøv igen.";
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = "SEND BESKED";
+});

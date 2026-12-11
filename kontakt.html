@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt | Frederiksberg Ismejeri</title>
+
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="stylesheet" href="CSS/kontakt.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+  <a href="index.html#home" class="logo">
+    <img src="photos/logo.png" alt="Logo"
+         alt="Frederiksberg Ismejeri">
+
+    <nav class="navigation" id="navigation">
+      <a href="index.html">FORSIDE</a>
+      <a href="udvalg.html">VORES UDVALG</a>
+      <a href="omos.html">OM OS</a>
+      <a href="kontakt.html" class="active">KONTAKT</a>
+    </nav>
+</header>
+
+
+<main class="contact-page">
+
+  <!-- INTRO -->
+  <section class="contact-intro">
+    <h1>KONTAKT</h1>
+    <p>Har du spørgsmål eller brug for hjælp? Vi er her for dig.</p>
+  </section>
+
+
+  <!-- KONTAKTINDHOLD -->
+  <section class="contact-content">
+
+    <!-- VENSTRE SIDE -->
+    <div class="contact-info">
+
+      <h2>LAD OS TALE</h2>
+
+      <p class="contact-description">
+        Har du spørgsmål om vores udvalg? Skriv til os, så
+        vender vi tilbage inden for to hverdage.
+      </p>
+
+      <div class="contact-details">
+
+        <div class="contact-detail">
+          <span>E-MAIL</span>
+          <a href="mailto:hej@frederiksbergismejeri.dk">
+            hej@frederiksbergismejeri.dk
+          </a>
+        </div>
+
+        <div class="contact-detail">
+          <span>TELEFON</span>
+          <a href="tel:+4520533950">+45 20 53 39 50</a>
+        </div>
+
+        <div class="contact-detail">
+          <span>BESØG OS</span>
+          <p>Cityringen 4,<br>2630 Taastrup</p>
+        </div>
+
+        <div class="contact-detail">
+          <span>SVARTID</span>
+          <p>Alle dage fra kl. 11-19</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- HØJRE SIDE: FORMULAR -->
+    <div class="contact-form-box">
+
+      <h2>SKRIV TIL OS</h2>
+
+      <p class="form-intro">
+        Udfyld formularen, så vender vi tilbage hurtigst muligt.
+      </p>
+
+      <form id="contact-form">
+
+        <!-- Web3Forms -->
+        <input type="hidden" name="access_key" value="INDSÆT_DIN_WEB3FORMS_NØGLE">
+
+        <input type="hidden" name="subject" value="Ny henvendelse fra Frederiksberg Ismejeri">
+
+        <input type="hidden" name="from_name" value="Frederiksberg Ismejeri hjemmeside">
+
+        <!-- Honeypot spam-felt -->
+        <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label for="name">Dit navn</label>
+            <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Fx Maja Jensen"
+                    required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="navn@eksempel.dk"
+                    required
+            >
+          </div>
+
+        </div>
+
+
+        <div class="form-group">
+          <label for="subject">Emne</label>
+          <input
+                  type="text"
+                  id="subject"
+                  name="message_subject"
+                  placeholder="Hvad drejer din henvendelse sig om?"
+                  required
+          >
+        </div>
+
+
+        <div class="form-group">
+          <label for="message">Besked</label>
+          <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Skriv din besked her ..."
+                  required
+          ></textarea>
+        </div>
+
+
+        <button type="submit" id="submit-button">
+          SEND BESKED
+        </button>
+
+        <p id="form-status" role="status" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+
+  <section class="gallery-section">
+
+    <h2>SMÅ DEJLIGE ØJEBLIKKE, STORE SMAGE</h2>
+
+    <div class="gallery-marquee">
+
+      <div class="gallery-track">
+
+        <div class="gallery-item rounded">
+          <img src="photos/1.png" alt="Frederiksberg Ismejeri">
+        </div>
+
+        <div class="gallery-item circle">
+          <img src="photos/2.png" alt="Isoplevelse">
+        </div>
+
+        <div class="gallery-item rounded">
+          <img src="photos/3.png" alt="Is fra ismejeriet">
+        </div>
+
+        <div class="gallery-item circle">
+          <img src="photos/4.png" alt="Butikken">
+        </div>
+
+        <div class="gallery-item rounded">
+          <img src="photos/5.png" alt="Italiensk is">
+        </div>
+
+        <div class="gallery-item circle">
+          <img src="photos/6.png" alt="Dessert">
+        </div>
+
+        <div class="gallery-item rounded">
+          <img src="photos/7.png" alt="Frederiksberg Ismejeri">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3>FREDERIKSBERG<br>ISMEJERI</h3>
+    </div>
+
+    <div class="footer-column">
+      <h3>UDFORSK</h3>
+      <a href="index.html">FORSIDE</a>
+      <a href="udvalg.html">VORES UDVALG</a>
+      <a href="index.html#omos">OM OS</a>
+      <a href="kontakt.html">KONTAKT</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>KONTAKT</h3>
+      <a href="mailto:hej@frederiksbergismejeri.dk">hej@frederiksbergismejeri.dk</a>
+      <a href="tel:+4520533950">+45 20 53 39 50</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>BESØG OS</h3>
+      <p>Cityringen 4,<br>2630 Taastrup</p>
+
+      <h4>ÅBNINGSTIDER</h4>
+      <p>Alle dage 11.00–19.00</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© Frederiksberg Ismejeri</p>
+  </div>
+
+</footer>
+
+
+<script src="JS/kontakt.js"></script>
+
+</body>
+</html>

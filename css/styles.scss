@@ -171,7 +171,6 @@ button {
   position: absolute;
   inset: 0;
 
-  background: rgba(40, 20, 20, 0.25);
 }
 
 .hero-overlay {
@@ -587,7 +586,7 @@ button {
 
   width: max-content;
 
-  animation: gallery-scroll 35s linear infinite;
+  animation: gallery-scroll 45s linear infinite;
 }
 
 .gallery-marquee:hover .gallery-track {
@@ -848,56 +847,112 @@ button {
 
 @media (max-width: 700px) {
 
-  .menu-toggle {
+  .header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 75px;
+    min-height: 75px;
+    max-height: 75px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    z-index: 1001;
+  }
+
+  .header .logo {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header .logo img {
+    display: block;
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Hamburger-knap */
+  .header .menu-toggle {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 5px;
 
-    padding: 8px;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    padding: 5px;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 1002;
   }
 
   .menu-toggle span {
-    width: 23px;
+    display: block;
+    width: 25px;
     height: 2px;
-
     background: var(--white);
-
     transition: 0.3s ease;
   }
 
-  .navigation {
+  /* Navigation */
+  .header .navigation {
     position: absolute;
-
-    top: 64px;
+    top: 100%;
     left: 0;
-
     width: 100%;
-
-    background: var(--red);
+    max-height: 0;
+    overflow: hidden;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0;
 
-    max-height: 0;
-    overflow: hidden;
-
+    background: var(--red);
+    z-index: 1000;
     transition: max-height 0.35s ease;
   }
 
-  .navigation.active {
+  .header .navigation.active {
     max-height: 300px;
   }
 
-  .navigation a {
-    padding: 16px;
+  .header .navigation a {
+    display: block;
     width: 100%;
+    padding: 15px;
     text-align: center;
-
-    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 11px;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
+  .header .navigation a.active::after {
+    display: none;
+  }
+
+  /* Hamburger bliver til kryds */
   .menu-toggle.active span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
@@ -911,7 +966,6 @@ button {
   }
 
 }
-
 
 /* =========================================
    14. REDUCED MOTION
@@ -1024,7 +1078,6 @@ img:hover {
 }
 
 
-
 /* =========================================
    15. VORES UDVALG - HERO
 ========================================= */
@@ -1032,24 +1085,60 @@ img:hover {
 .menu-hero {
   background: var(--cream);
   text-align: center;
-  padding: 45px 6% 35px;
+  padding: 60px 20px 70px;
 }
 
 .menu-hero h1 {
   font-family: var(--font-heading);
-  font-size: clamp(36px, 5vw, 48px);
+  font-size: 64px;
+  font-weight: 400;
   color: var(--red);
-  line-height: 1.1;
-  margin-bottom: 10px;
+  line-height: 1.05;
+  margin: 0 0 15px;
 }
 
 .menu-hero p {
-  max-width: 500px;
+  max-width: 750px;
   margin: 0 auto;
-  font-size: 13px;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
 }
 
+/* TABLET */
+
+@media (max-width: 900px) {
+  .menu-hero {
+    padding: 50px 20px 55px;
+  }
+
+  .menu-hero h1 {
+    font-size: 52px;
+  }
+
+  .menu-hero p {
+    font-size: 16px;
+  }
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+  .menu-hero {
+    padding: 40px 22px 45px;
+  }
+
+  .menu-hero h1 {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .menu-hero p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
 
 /* =========================================
    16. ISVARIANTER
@@ -1869,66 +1958,878 @@ img:hover {
 }
 
 
-/* FOOTER */
+/* =========================================
+   GELATO FOOTER
+========================================= */
 
-.footer {
-  background: #ad2032;
-  color: #fffaf0;
-  padding: 42px 5% 25px;
+.gelato-footer {
+  position: relative;
+  width: 100%;
+  background-color: #AD2032;
+  color: #FFFCF3;
+  padding: 55px 3.5% 18px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.footer-content {
-  max-width: 1200px;
+/* =========================================
+   FOOTER TOP / KOLONNER
+========================================= */
+
+.gelato-footer .footer-top {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
+  padding-bottom: 35px;
+
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 35px;
-  min-height: 220px;
+  grid-template-columns: 1.6fr 0.8fr 1.3fr 0.9fr 0.9fr;
+  gap: 30px;
 }
 
-.footer h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 17px;
-  margin: 0 0 13px;
-}
+/* BRAND */
 
-.footer-column {
+.gelato-footer .footer-brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.footer-column a,
-.footer-column p {
+.gelato-footer .footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.gelato-footer .footer-brand p {
+  max-width: 320px;
+  margin: 0;
+
   font-family: 'Poppins', sans-serif;
-  font-size: 10px;
-  line-height: 1.7;
-  color: #fffaf0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #FFFCF3;
+}
+
+/* KOLONNER */
+
+.gelato-footer .footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gelato-footer .footer-column h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFCF3;
+  margin: 5px 0 15px;
+}
+
+.gelato-footer .footer-column h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFCF3;
+  margin: 18px 0 5px;
+}
+
+.gelato-footer .footer-column a,
+.gelato-footer .footer-column p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #FFFCF3;
   text-decoration: none;
-  margin: 0 0 4px;
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
 }
 
-.footer-column a:hover {
-  text-decoration: underline;
+.gelato-footer .footer-column a {
+  transition: opacity 0.25s ease;
 }
 
-.footer-column h4 {
+.gelato-footer .footer-column a:hover {
+  opacity: 0.65;
+}
+
+/* =========================================
+   GELATO TEKST
+========================================= */
+
+.gelato-footer .footer-big-word {
+  position: static;
+
+  width: 100%;
+  max-width: 1500px;
+  height: clamp(280px, 27vw, 390px);
+
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-sizing: border-box;
+  overflow: visible;
+
+  padding: 20px 120px 10px;
+}
+
+.gelato-footer .footer-big-word span {
+  position: relative;
+  z-index: 2;
+
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(250px, 34vw, 500px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0;
+
+  color: #FFFCF3;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* =========================================
+   DEKORATIONSBILLEDER
+========================================= */
+
+.gelato-footer .footer-decoration {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* PISTACIE SCOOP - ØVERST HØJRE PÅ HELE FOOTEREN */
+
+.gelato-footer .footer-scoop {
+  position: absolute;
+  z-index: 5;
+  width: 18%;
+  height: auto;
+  top: 0;
+  right: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* SOFTICE - NEDERST VENSTRE */
+
+.gelato-footer .footer-ice {
+  z-index: 3;
+  width: 20%;
+
+  left: -20px;
+  bottom: 45px;
+}
+
+/* BUBBLE WAFFLE - NEDERST HØJRE */
+
+.gelato-footer .footer-waffle {
+  z-index: 3;
+  width: 30%;
+
+  right: 10px;
+  bottom: 45px;
+}
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.gelato-footer .footer-bottom {
+  position: relative;
+  z-index: 4;
+
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(255, 252, 243, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gelato-footer .footer-bottom p {
   font-family: 'Poppins', sans-serif;
-  font-size: 10px;
-  margin: 10px 0 4px;
+  font-size: 12px;
+  color: #FFFCF3;
+  margin: 0;
+}
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .gelato-footer .footer-top {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 25px;
+  }
+
+  .gelato-footer .footer-brand {
+    grid-column: span 3;
+  }
+
+  .gelato-footer .footer-logo {
+    max-width: 300px;
+  }
+
+  .gelato-footer .footer-big-word {
+    height: clamp(220px, 28vw, 280px);
+    padding: 20px 8%;
+  }
+
+  .gelato-footer .footer-big-word span {
+    font-size: 34vw;
+  }
+
+  /* Billeder skalerer proportionalt */
+  .gelato-footer .footer-scoop {
+    width: 35%;
+    top: 0;
+    right: 0;
+  }
+
+  .gelato-footer .footer-ice {
+    width: 40%;
+    left: -3%;
+    bottom: 20px;
+  }
+
+  .gelato-footer .footer-waffle {
+    width: 45%;
+    right: -2%;
+    bottom: 20px;
+  }
 }
 
-.footer-bottom {
+
+/* =========================================
+   MOBIL
+========================================= */
+
+@media (max-width: 600px) {
+
+  .gelato-footer {
+    padding: 40px 22px 18px;
+  }
+
+  .gelato-footer .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-bottom: 25px;
+  }
+
+  .gelato-footer .footer-brand {
+    grid-column: span 2;
+  }
+
+  .gelato-footer .footer-logo {
+    max-width: 260px;
+  }
+
+  .gelato-footer .footer-brand p {
+    font-size: 13px;
+  }
+
+  .gelato-footer .footer-column h3 {
+    font-size: 14px;
+  }
+
+  .gelato-footer .footer-column h4 {
+    font-size: 11px;
+  }
+
+  .gelato-footer .footer-column a,
+  .gelato-footer .footer-column p {
+    font-size: 11px;
+  }
+
+  .gelato-footer .footer-big-word {
+    height: clamp(130px, 40vw, 190px);
+    padding: 15px 4%;
+  }
+
+  .gelato-footer .footer-big-word span {
+    font-size: 27vw;
+  }
+
+  /* Samme proportioner som desktop */
+  .gelato-footer .footer-scoop {
+    width: 40%;
+    top: 0;
+    right: 0;
+  }
+
+  .gelato-footer .footer-ice {
+    width: 37%;
+    left: -4%;
+    bottom: 15px;
+  }
+
+  .gelato-footer .footer-waffle {
+    width: 55%;
+    right: -3%;
+    bottom: 15px;
+  }
+
+  .gelato-footer .footer-bottom {
+    padding-top: 14px;
+  }
+
+  .gelato-footer .footer-bottom p {
+    font-size: 10px;
+  }
+}
+
+
+
+/* =========================================
+   FIX: KONTAKTSIDE RESPONSIVT OVERFLOW
+   INDSÆT NEDERST I kontakt.css
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  .header {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 65px;
+    padding: 12px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+
+  .header .logo {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .header .logo img {
+    width: 220px !important;
+    max-width: 85% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+
+
+  .header .navigation a {
+    width: auto !important;
+    padding: 8px 0 !important;
+    font-size: 9px !important;
+  }
+
+  .contact-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: clip !important;
+  }
+
+  .contact-content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 25px 60px !important;
+    gap: 35px !important;
+    align-items: stretch !important;
+  }
+
+  .contact-info,
+  .contact-form-box {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .contact-form-box {
+    box-sizing: border-box !important;
+    padding: 25px !important;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    min-width: 0;
+  }
+
+  .form-group {
+    min-width: 0;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gallery-section,
+  .gallery-marquee {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+}
+
+
+/* LILLE MOBIL */
+@media screen and (max-width: 450px) {
+
+  .contact-intro {
+    padding: 35px 20px 45px !important;
+  }
+
+  .contact-intro h1 {
+    font-size: 48px !important;
+  }
+
+  .contact-intro p {
+    font-size: 14px !important;
+  }
+
+  .contact-content {
+    padding: 0 20px 50px !important;
+  }
+
+  .contact-form-box {
+    padding: 22px 18px !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gallery-section h2 {
+    font-size: 18px !important;
+    padding: 0 15px;
+  }
+}
+
+
+/* =========================================
+   LOCATION SECTION – FIND OS
+========================================= */
+
+.location-section {
+  background: var(--cream);
+  padding: 100px 8%;
+}
+
+.location-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.location-heading span {
+  color: var(--red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.location-heading h2 {
+  color: var(--red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  margin: 8px 0 15px;
+}
+
+.location-heading p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.location-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 60px;
+  align-items: center;
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255,255,255,0.3);
 }
 
-.footer-bottom p {
+.location-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 35px;
+  color: var(--red);
+  margin-bottom: 15px;
+}
+
+.location-info > p {
   font-family: 'Poppins', sans-serif;
-  font-size: 9px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 30px;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.location-icon {
+  color: var(--red);
+  font-size: 28px;
+  width: 35px;
+  text-align: center;
+}
+
+.location-item strong {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--red);
+}
+
+.location-item p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  margin: 3px 0 0;
+}
+
+.location-button {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  padding: 14px 35px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.location-button:hover {
+  background: var(--red-dark);
+}
+
+.location-map {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(52, 33, 30, 0.12);
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+
+  .location-section {
+    padding: 80px 6%;
+  }
+
+  .location-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .location-map {
+    height: 380px;
+  }
+
+}
+
+/* MOBIL */
+@media (max-width: 600px) {
+
+  .location-section {
+    padding: 65px 22px;
+  }
+
+  .location-heading {
+    margin-bottom: 40px;
+  }
+
+  .location-heading h2 {
+    font-size: 43px;
+  }
+
+  .location-heading p {
+    font-size: 14px;
+  }
+
+  .location-info h3 {
+    font-size: 30px;
+  }
+
+  .location-info > p {
+    font-size: 14px;
+  }
+
+  .location-map {
+    height: 300px;
+    border-radius: 10px;
+  }
+
+}
+
+
+
+/* =========================================
+   OM OS – INTRO OG HISTORIE
+========================================= */
+
+.about-section {
+  background: var(--cream);
+  padding: 20px 8% 100px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* INTRO */
+.about-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 95px;
+}
+
+.about-heading h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--red);
+  font-size: clamp(48px, 6vw, 68px);
+  font-weight: 400;
+  margin: 0 0 15px;
+}
+
+.about-heading p {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.6;
+  color: var(--ink);
   margin: 0;
+}
+
+
+/* VORES HISTORIE */
+.about-story {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.about-story-text span {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  color: var(--red);
+  margin-bottom: 5px;
+}
+
+.about-story-text h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(30px, 3.5vw, 38px);
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--red);
+  margin: 0 0 20px;
+}
+
+.about-story-text p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+
+.about-story-image {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.about-story-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* =========================================
+   FIND OS – GOOGLE MAPS
+========================================= */
+
+.location-section {
+  background: var(--cream);
+  padding: 100px 8%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.location-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.location-heading span {
+  color: var(--red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.location-heading h2 {
+  color: var(--red);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  font-weight: 400;
+  margin: 8px 0 15px;
+}
+
+.location-heading p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 0;
+}
+
+.location-content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.location-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 35px;
+  font-weight: 400;
+  color: var(--red);
+  margin: 0 0 15px;
+}
+
+.location-info > p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  margin: 0 0 30px;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.location-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.location-icon {
+  color: var(--red);
+  font-size: 28px;
+  width: 35px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.location-item strong {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--red);
+}
+
+.location-item p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  margin: 3px 0 0;
+}
+
+.location-button {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  padding: 14px 35px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.location-button:hover {
+  background: var(--red-dark);
+}
+
+.location-map {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(52, 33, 30, 0.12);
+}
+
+.location-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 
@@ -1938,20 +2839,34 @@ img:hover {
 
 @media (max-width: 900px) {
 
-  .contact-content {
+  .about-section {
+    padding: 30px 6% 80px;
+  }
+
+  .about-heading {
+    margin-bottom: 65px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr 1fr;
     gap: 35px;
   }
 
-  .contact-intro h1 {
-    font-size: 58px;
+  .about-story-image {
+    height: 280px;
   }
 
-  .contact-intro p {
-    font-size: 19px;
+  .location-section {
+    padding: 80px 6%;
   }
 
-  .contact-gallery-grid {
-    grid-template-columns: repeat(4, 1fr);
+  .location-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .location-map {
+    height: 380px;
   }
 
 }
@@ -1963,51 +2878,267 @@ img:hover {
 
 @media (max-width: 600px) {
 
-  .contact-intro {
-    padding: 45px 20px 45px;
+  .about-section {
+    padding: 20px 22px 65px;
   }
 
-  .contact-intro h1 {
+  .about-heading {
+    margin-bottom: 45px;
+  }
+
+  .about-heading h1 {
     font-size: 48px;
   }
 
-  .contact-intro p {
+  .about-heading p {
     font-size: 15px;
-    line-height: 1.5;
   }
 
-  .contact-content {
+  .about-story {
     grid-template-columns: 1fr;
-    gap: 35px;
-    padding: 0 20px 55px;
+    gap: 25px;
   }
 
-  .contact-description {
-    margin-bottom: 25px;
+  .about-story-text span {
+    font-size: 16px;
   }
 
-  .contact-form-box {
-    padding: 22px 18px;
+  .about-story-text h2 {
+    font-size: 32px;
   }
 
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 17px;
+  .about-story-text p {
+    font-size: 13px;
   }
 
-  .contact-gallery {
-    padding: 30px 15px;
+  .about-story-image {
+    height: 260px;
   }
 
-  .contact-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+  .location-section {
+    padding: 65px 22px;
   }
 
-  .footer-content {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px 20px;
-    padding-bottom: 30px;
+  .location-heading {
+    margin-bottom: 40px;
+  }
+
+  .location-heading h2 {
+    font-size: 43px;
+  }
+
+  .location-heading p {
+    font-size: 14px;
+  }
+
+  .location-info h3 {
+    font-size: 30px;
+  }
+
+  .location-info > p {
+    font-size: 14px;
+  }
+
+  .location-map {
+    height: 300px;
+    border-radius: 10px;
   }
 
 }
+
+
+/* =========================================
+   15. FÆLLES TYPOGRAFI – ALLE SIDER
+========================================= */
+
+/* GLOBAL BRØDTEKST */
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* H1 – SIDERNES HOVEDOVERSKRIFTER */
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--red);
+  margin: 0 0 15px;
+}
+
+/* H2 – SEKTIONSOVERSKRIFTER */
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 15px;
+}
+
+/* H3 – MINDRE OVERSKRIFTER */
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+/* BRØDTEKST */
+
+p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+
+/* FÆLLES INTROSEKTIONER */
+
+.contact-intro,
+.about-heading,
+.location-heading {
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 60px 20px 70px;
+}
+
+.contact-intro h1,
+.about-heading h1,
+.location-heading h1 {
+  font-size: 64px;
+  margin-bottom: 15px;
+}
+
+.contact-intro p,
+.about-heading p,
+.location-heading p {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* INTROTEKSTER I INDHOLDSSEKTIONER */
+
+.intro-text p:not(.eyebrow),
+.about-story-text p,
+.location-info p,
+.contact-description {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* EYEBROW / SMÅ TEKSTER OVER OVERSKRIFTER */
+
+.eyebrow {
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  h1 {
+    font-size: 52px;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  h3 {
+    font-size: 23px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  .contact-intro,
+  .about-heading,
+  .location-heading {
+    padding: 50px 20px 55px;
+  }
+
+  .contact-intro h1,
+  .about-heading h1,
+  .location-heading h1 {
+    font-size: 52px;
+  }
+
+  .contact-intro p,
+  .about-heading p,
+  .location-heading p {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   MOBIL
+========================================= */
+
+@media (max-width: 600px) {
+
+  h1 {
+    font-size: 44px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-intro,
+  .about-heading,
+  .location-heading {
+    padding: 40px 22px 45px;
+  }
+
+  .contact-intro h1,
+  .about-heading h1,
+  .location-heading h1 {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .contact-intro p,
+  .about-heading p,
+  .location-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .intro-text p:not(.eyebrow),
+  .about-story-text p,
+  .location-info p,
+  .contact-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+
+

@@ -20,15 +20,16 @@
 <header class="header">
 
   <a href="index.html#home" class="logo">
-    <img src="photos/logo.png" alt="Logo"
-         alt="Frederiksberg Ismejeri">
+    <img src="photos/logo.png" alt="Frederiksberg Ismejeri">
+  </a>
 
-    <nav class="navigation" id="navigation">
-      <a href="index.html">FORSIDE</a>
-      <a href="udvalg.html">VORES UDVALG</a>
-      <a href="omos.html">OM OS</a>
-      <a href="kontakt.html" class="active">KONTAKT</a>
-    </nav>
+  <nav class="navigation" id="navigation">
+    <a href="index.html">FORSIDE</a>
+    <a href="udvalg.html">VORES UDVALG</a>
+    <a href="omos.html">OM OS</a>
+    <a href="kontakt.html" class="active">KONTAKT</a>
+  </nav>
+
 </header>
 
 
@@ -165,6 +166,7 @@
 
   </section>
 
+
   <!-- ================= GALLERY ================= -->
 
   <section class="gallery-section">
@@ -175,6 +177,7 @@
 
       <div class="gallery-track">
 
+        <!-- FØRSTE SÆT -->
         <div class="gallery-item rounded">
           <img src="photos/1.png" alt="Frederiksberg Ismejeri">
         </div>
@@ -203,6 +206,36 @@
           <img src="photos/7.png" alt="Frederiksberg Ismejeri">
         </div>
 
+
+        <!-- GENTAGET SÆT -->
+        <div class="gallery-item rounded" aria-hidden="true">
+          <img src="photos/1.png" alt="">
+        </div>
+
+        <div class="gallery-item circle" aria-hidden="true">
+          <img src="photos/2.png" alt="">
+        </div>
+
+        <div class="gallery-item rounded" aria-hidden="true">
+          <img src="photos/3.png" alt="">
+        </div>
+
+        <div class="gallery-item circle" aria-hidden="true">
+          <img src="photos/4.png" alt="">
+        </div>
+
+        <div class="gallery-item rounded" aria-hidden="true">
+          <img src="photos/5.png" alt="">
+        </div>
+
+        <div class="gallery-item circle" aria-hidden="true">
+          <img src="photos/6.png" alt="">
+        </div>
+
+        <div class="gallery-item rounded" aria-hidden="true">
+          <img src="photos/7.png" alt="">
+        </div>
+
       </div>
 
     </div>
@@ -211,50 +244,142 @@
 
 
 
+
 </main>
 
 
-<!-- FOOTER -->
-<footer class="footer">
 
-  <div class="footer-content">
 
+<!-- ================= GELATO FOOTER ================= -->
+
+<footer class="gelato-footer">
+
+  <!-- FOOTER TOP -->
+  <div class="footer-top">
+
+    <!-- BRAND -->
     <div class="footer-brand">
-      <h3>FREDERIKSBERG<br>ISMEJERI</h3>
+      <img
+              src="photos/logo.png"
+              alt="Frederiksberg Ismejeri"
+              class="footer-logo"
+      >
+
+      <p>
+        Italiensk is og søde sager.
+        Vi serverer lækker gelato,
+        softice og friskbagte
+        bubble waffles.
+      </p>
     </div>
 
+
+    <!-- UDFORSK -->
     <div class="footer-column">
       <h3>UDFORSK</h3>
-      <a href="index.html">FORSIDE</a>
-      <a href="udvalg.html">VORES UDVALG</a>
-      <a href="index.html#omos">OM OS</a>
-      <a href="kontakt.html">KONTAKT</a>
+
+      <a href="index.html">Forside</a>
+      <a href="udvalg.html">Vores udvalg</a>
+      <a href="omos.html">Om os</a>
+      <a href="kontakt.html">Kontakt</a>
     </div>
 
+
+    <!-- KONTAKT -->
     <div class="footer-column">
       <h3>KONTAKT</h3>
-      <a href="mailto:hej@frederiksbergismejeri.dk">hej@frederiksbergismejeri.dk</a>
-      <a href="tel:+4520533950">+45 20 53 39 50</a>
+
+      <a href="mailto:hej@frederiksbergismejeri.dk">
+        hej@frederiksbergismejeri.dk
+      </a>
+
+      <a href="tel:+4520533950">
+        +45 20 53 39 50
+      </a>
     </div>
 
+
+    <!-- BESØG OS -->
     <div class="footer-column">
       <h3>BESØG OS</h3>
-      <p>Cityringen 4,<br>2630 Taastrup</p>
+
+      <p>
+        Cityringen 4<br>
+        2630 Taastrup
+      </p>
 
       <h4>ÅBNINGSTIDER</h4>
-      <p>Alle dage 11.00–19.00</p>
+
+      <p>
+        Alle dage<br>
+        Kl. 11.00–19.00
+      </p>
+    </div>
+
+
+    <!-- FØLG OS -->
+    <div class="footer-column">
+      <h3>FØLG OS</h3>
+
+      <a href="#" target="_blank">Instagram</a>
+      <a href="#" target="_blank">Facebook</a>
     </div>
 
   </div>
 
+
+  <!-- STOR GELATO TEKST -->
+  <div class="footer-big-word">
+
+    <!-- ISSCOOP ØVERST TIL HØJRE -->
+    <img
+            src="photos/isfooter.png"
+            alt=""
+            class="footer-decoration footer-scoop"
+    >
+
+    <!-- SOFTICE TIL VENSTRE -->
+    <img
+            src="photos/softicefooter.png"
+            alt=""
+            class="footer-decoration footer-ice"
+    >
+
+    <span>GELATO</span>
+
+    <!-- BUBBLE WAFFLE TIL HØJRE -->
+    <img
+            src="photos/bubblewafflefooter.png"
+            alt=""
+            class="footer-decoration footer-waffle"
+    >
+
+  </div>
+
+
+  <!-- COPYRIGHT -->
   <div class="footer-bottom">
-    <p>© Frederiksberg Ismejeri</p>
+    <p>
+      © <span id="footer-year"></span>
+      Frederiksberg Ismejeri. Alle rettigheder forbeholdes.
+    </p>
   </div>
 
 </footer>
 
 
-<script src="JS/kontakt.js"></script>
+<!-- AUTOMATISK ÅRSTAL -->
+<script>
+    document.getElementById("footer-year").textContent =
+        new Date().getFullYear();
+</script>
+
+
+
+<script>
+    document.getElementById("footer-year").textContent =
+        new Date().getFullYear();
+
 
 </body>
 </html>

@@ -2685,7 +2685,7 @@ img:hover {
 
 .about-story-image {
   width: 100%;
-  max-width: 350px;
+  max-width: 300px;
   height: auto;
   margin: 0 auto;
   overflow: hidden;
@@ -2947,6 +2947,7 @@ img:hover {
 }
 
 
+
 /* =========================================
    15. FÆLLES TYPOGRAFI – ALLE SIDER
 ========================================= */
@@ -2960,6 +2961,7 @@ body {
   line-height: 1.7;
 }
 
+
 /* H1 – SIDERNES HOVEDOVERSKRIFTER */
 
 h1 {
@@ -2971,6 +2973,7 @@ h1 {
   margin: 0 0 15px;
 }
 
+
 /* H2 – SEKTIONSOVERSKRIFTER */
 
 h2 {
@@ -2980,6 +2983,7 @@ h2 {
   line-height: 1.15;
   margin: 0 0 15px;
 }
+
 
 /* H3 – MINDRE OVERSKRIFTER */
 
@@ -2991,6 +2995,7 @@ h3 {
   margin: 0 0 12px;
 }
 
+
 /* BRØDTEKST */
 
 p {
@@ -2999,6 +3004,7 @@ p {
   line-height: 1.7;
   margin: 0 0 15px;
 }
+
 
 /* FÆLLES INTROSEKTIONER */
 
@@ -3028,6 +3034,7 @@ p {
   line-height: 1.7;
 }
 
+
 /* INTROTEKSTER I INDHOLDSSEKTIONER */
 
 .intro-text p:not(.eyebrow),
@@ -3038,6 +3045,7 @@ p {
   line-height: 1.7;
 }
 
+
 /* EYEBROW / SMÅ TEKSTER OVER OVERSKRIFTER */
 
 .eyebrow {
@@ -3046,6 +3054,17 @@ p {
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
+
+
+/* =========================================
+   OM OS – AFSTAND MELLEM INTRO OG HISTORIE
+========================================= */
+
+.about-heading {
+  padding-bottom: 0 !important;
+  margin-bottom: 60px !important;
+}
+
 
 /* =========================================
    TABLET
@@ -3086,7 +3105,13 @@ p {
   .location-heading p {
     font-size: 16px;
   }
+
+  .about-heading {
+    padding-bottom: 0 !important;
+    margin-bottom: 45px !important;
+  }
 }
+
 
 /* =========================================
    MOBIL
@@ -3138,7 +3163,108 @@ p {
     font-size: 14px;
     line-height: 1.7;
   }
+
+  .about-heading {
+    padding-bottom: 0 !important;
+    margin-bottom: 40px !important;
+  }
 }
 
 
 
+/* =========================================
+   OM OS – AFSTAND MELLEM HISTORIE OG CITY2
+========================================= */
+
+/* Mindre afstand efter vores historie */
+.about-section {
+  padding-bottom: 40px !important;
+}
+
+/* Mindre afstand før City2-sektionen */
+.location-section {
+  padding-top: 40px !important;
+}
+
+/* Fjern ekstra top-padding på overskriften */
+.location-heading {
+  padding-top: 0 !important;
+}
+
+
+/* TABLET */
+@media (max-width: 900px) {
+  .about-section {
+    padding-bottom: 30px !important;
+  }
+
+  .location-section {
+    padding-top: 35px !important;
+  }
+}
+
+
+/* MOBIL */
+@media (max-width: 600px) {
+  .about-section {
+    padding-bottom: 25px !important;
+  }
+
+  .location-section {
+    padding-top: 30px !important;
+  }
+}
+
+
+/* CITY2 – SEKTIONSOVERSKRIFT */
+.location-heading h2 {
+  font-size: 44px !important;
+  line-height: 1.1;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .location-heading h2 {
+    font-size: 38px !important;
+  }
+}
+
+/* MOBIL */
+@media (max-width: 600px) {
+  .location-heading h2 {
+    font-size: 34px !important;
+  }
+}
+
+/* MILKSHAKES, ISKAFFE & ESPRESSO */
+.menu-drinks .drinks-heading h2 {
+  font-size: 46px !important;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .menu-drinks .drinks-heading h2 {
+    font-size: 40px !important;
+  }
+}
+
+/* MOBIL */
+@media (max-width: 600px) {
+  .menu-drinks .drinks-heading h2 {
+    font-size: 32px !important;
+  }
+}
+
+/* VORES UDVALG – MINDRE AFSTAND TIL ISVARIANTER */
+
+.menu-hero {
+  padding-bottom: 20px !important;
+  margin-bottom: 0 !important;
+}
+
+.flavors-section {
+  padding-top: 20px !important;
+  margin-top: 0 !important;
+}
